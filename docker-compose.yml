@@ -1,0 +1,50 @@
+services:
+  # mcp_server:
+  #   container_name: stock-db-mcp
+  #   build:
+  #     context: ./mcp-server
+  #     dockerfile: Dockerfile.mcp
+  #   ports:
+  #     - "3001:3000"
+  #   environment:
+  #     DATABASE_URL: "postgresql://postgres:mysecretpassword@db:5432/researchdb"
+  #     PORT: 3000
+  #     CACHE_EXPIRE_TIME: 100
+  #
+  # sql_web:
+  #   container_name: sql_web
+  #   build:
+  #     context: ./sql-web
+  #     dockerfile: Dockerfile.web
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     DATABASE_URL: "postgresql://postgres:mysecretpassword@db:5432/researchdb"
+  #     PORT: 3000
+  #     GOOGLE_API_KEY: "YOUR GOOGLE GEMINI API KEY"
+  #     MCP_SERVER_URL: "http://mcp_server:3000/sse"
+  #     CACHE_EXPIRE_TIME: 100
+  #     ROWS_LIMIT: 100
+  #
+  db:
+    image: postgres:17
+    container_name: researach-db
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: researchdb
+    cpus: "1" # Limit to 1 CPU core
+    mem_limit: 2GB # Limit to 2 Gigabytes of RAM
+    volumes:
+      - postgres_research:/var/lib/postgresql/data
+
+  valkey:
+    image: valkey/valkey:8.0.2-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_research:
