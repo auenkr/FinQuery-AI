@@ -1,0 +1,1 @@
+ALTER TABLE "profit_and_loss" ADD COLUMN "dividend_payout" numeric[];

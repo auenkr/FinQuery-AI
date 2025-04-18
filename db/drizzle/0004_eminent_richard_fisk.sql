@@ -1,0 +1,1 @@
+ALTER TABLE "daily_records" ALTER COLUMN "volume" DROP NOT NULL;
