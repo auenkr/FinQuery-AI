@@ -1,0 +1,5 @@
+services:
+  app:
+    image: auenkr/price-history
+    volumes:
+      - ./price:/app/src/finalData/price
