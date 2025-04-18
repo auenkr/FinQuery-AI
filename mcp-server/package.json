@@ -1,0 +1,31 @@
+{
+  "name": "mcp-postgres",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun build --outfile=dist/index.js --target=node src/index.ts",
+    "start": "node dist/index.js",
+    "dev": "bun --watch src/index.ts",
+    "compile": "bun build --outfile=dist/mcp-server --compile src/index.ts",
+    "inspector": "bunx @modelcontextprotocol/inspector"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "^0.7.0",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.13.13",
+    "@types/pg": "^8.11.11",
+    "bun": "^1.2.7"
+  },
+  "peerDependencies": {
+    "typescript": "^5.8.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.7.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "iovalkey": "^0.3.1",
+    "pg": "^8.14.1",
+    "zod": "^3.24.2"
+  }
+}
